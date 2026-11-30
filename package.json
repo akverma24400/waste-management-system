@@ -8,7 +8,10 @@
     "dev": "node --watch backend/server.js",
     "create-admin": "node backend/scripts/createAdmin.js",
     "test:integration": "node backend/tests/integration.js",
-    "test": "node backend/tests/smoke.test.js"
+    "test": "node backend/tests/smoke.test.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -22,6 +25,10 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.8.1",
     "morgan": "^1.10.0",
-    "multer": "^2.0.2"
+    "multer": "^2.0.2",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0"
   }
+
+  
 }
