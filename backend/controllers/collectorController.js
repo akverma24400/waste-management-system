@@ -56,11 +56,9 @@ const updateTaskStatus = async (req, res, next) => {
       completed: [],
     };
     if (!allowedTransitions[task.status].includes(newStatus)) {
-      return res
-        .status(409)
-        .json({
-          message: `Task cannot move from ${task.status} to ${newStatus}.`,
-        });
+      return res.status(409).json({
+        message: `Task cannot move from ${task.status} to ${newStatus}.`,
+      });
     }
 
     if (newStatus === "blocked" && !String(req.body.notes || "").trim()) {

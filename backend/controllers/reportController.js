@@ -40,11 +40,9 @@ const createReport = async (req, res, next) => {
     if (req.file) {
       imageContentType = detectImageType(req.file.buffer);
       if (!imageContentType || imageContentType !== req.file.mimetype) {
-        return res
-          .status(400)
-          .json({
-            message: "The uploaded file is not a valid supported image.",
-          });
+        return res.status(400).json({
+          message: "The uploaded file is not a valid supported image.",
+        });
       }
     }
 
@@ -152,11 +150,9 @@ const updateReport = async (req, res, next) => {
     if (req.file) {
       const imageContentType = detectImageType(req.file.buffer);
       if (!imageContentType || imageContentType !== req.file.mimetype) {
-        return res
-          .status(400)
-          .json({
-            message: "The uploaded file is not a valid supported image.",
-          });
+        return res.status(400).json({
+          message: "The uploaded file is not a valid supported image.",
+        });
       }
       report.imageData = req.file.buffer;
       report.imageContentType = imageContentType;

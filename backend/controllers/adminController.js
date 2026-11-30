@@ -40,11 +40,9 @@ const updateUserStatus = async (req, res, next) => {
     }
 
     if (user.role === "admin") {
-      return res
-        .status(403)
-        .json({
-          message: "Administrator accounts cannot be deactivated here.",
-        });
+      return res.status(403).json({
+        message: "Administrator accounts cannot be deactivated here.",
+      });
     }
 
     user.status = req.body.status;
@@ -107,17 +105,15 @@ const createCollector = async (req, res, next) => {
       collector._id.toString(),
     );
 
-    res
-      .status(201)
-      .json({
-        message: "Collector account created successfully.",
-        collector: {
-          id: collector._id,
-          name: collector.name,
-          email: collector.email,
-          role: collector.role,
-        },
-      });
+    res.status(201).json({
+      message: "Collector account created successfully.",
+      collector: {
+        id: collector._id,
+        name: collector.name,
+        email: collector.email,
+        role: collector.role,
+      },
+    });
   } catch (error) {
     next(error);
   }
@@ -303,11 +299,9 @@ const updateUser = async (req, res, next) => {
       user.role === "admin" &&
       req.user._id.toString() !== user._id.toString()
     ) {
-      return res
-        .status(403)
-        .json({
-          message: "Cannot modify another administrator's details here.",
-        });
+      return res.status(403).json({
+        message: "Cannot modify another administrator's details here.",
+      });
     }
 
     const allowedFields = ["name", "phone", "location"];
@@ -325,19 +319,17 @@ const updateUser = async (req, res, next) => {
       "User",
       user._id.toString(),
     );
-    res
-      .status(200)
-      .json({
-        message: "User updated successfully.",
-        user: {
-          id: user._id,
-          name: user.name,
-          phone: user.phone,
-          location: user.location,
-          role: user.role,
-          status: user.status,
-        },
-      });
+    res.status(200).json({
+      message: "User updated successfully.",
+      user: {
+        id: user._id,
+        name: user.name,
+        phone: user.phone,
+        location: user.location,
+        role: user.role,
+        status: user.status,
+      },
+    });
   } catch (error) {
     next(error);
   }
@@ -354,12 +346,10 @@ const deleteUser = async (req, res, next) => {
     const user = await User.findById(req.params.id);
     if (!user) return res.status(404).json({ message: "User not found." });
     if (user.role === "admin")
-      return res
-        .status(403)
-        .json({
-          message:
-            "Administrator accounts cannot be deleted through this interface.",
-        });
+      return res.status(403).json({
+        message:
+          "Administrator accounts cannot be deleted through this interface.",
+      });
 
     // Remove their reports and related collections
     const WasteReport = require("../models/WasteReport");

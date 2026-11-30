@@ -136,11 +136,9 @@ const changePassword = async (req, res, next) => {
     const { oldPassword, newPassword, confirmPassword } = req.body;
 
     if (!oldPassword || !newPassword || !confirmPassword) {
-      return res
-        .status(400)
-        .json({
-          message: "Old password, new password, and confirmation are required.",
-        });
+      return res.status(400).json({
+        message: "Old password, new password, and confirmation are required.",
+      });
     }
 
     if (newPassword.length < 8) {
@@ -189,11 +187,9 @@ const resetPassword = async (req, res, next) => {
     const { email, newPassword, confirmPassword } = req.body;
 
     if (!email || !newPassword || !confirmPassword) {
-      return res
-        .status(400)
-        .json({
-          message: "Email, new password, and confirmation are required.",
-        });
+      return res.status(400).json({
+        message: "Email, new password, and confirmation are required.",
+      });
     }
 
     if (newPassword.length < 8) {
@@ -299,11 +295,9 @@ const resetPasswordWithToken = async (req, res, next) => {
     const { token, newPassword, confirmPassword } = req.body;
 
     if (!token || !newPassword || !confirmPassword) {
-      return res
-        .status(400)
-        .json({
-          message: "Token, new password, and confirmation are required.",
-        });
+      return res.status(400).json({
+        message: "Token, new password, and confirmation are required.",
+      });
     }
 
     if (newPassword.length < 8) {
@@ -318,12 +312,10 @@ const resetPasswordWithToken = async (req, res, next) => {
 
     const userId = await PasswordResetToken.verifyAndConsume(token);
     if (!userId) {
-      return res
-        .status(400)
-        .json({
-          message:
-            "This reset link is invalid or has expired. Please request a new one.",
-        });
+      return res.status(400).json({
+        message:
+          "This reset link is invalid or has expired. Please request a new one.",
+      });
     }
 
     const user = await User.findById(userId);
@@ -342,12 +334,10 @@ const resetPasswordWithToken = async (req, res, next) => {
       user._id.toString(),
     );
 
-    return res
-      .status(200)
-      .json({
-        message:
-          "Password reset successfully. You can now sign in with your new password.",
-      });
+    return res.status(200).json({
+      message:
+        "Password reset successfully. You can now sign in with your new password.",
+    });
   } catch (error) {
     next(error);
   }
