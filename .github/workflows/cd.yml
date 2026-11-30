@@ -106,7 +106,7 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/ecotrack:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/ecotrack:${{ github.sha }}
+            ${{ secrets.username }}/ecotrack:latest
+            ${{ secrets.username }}/ecotrack:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
