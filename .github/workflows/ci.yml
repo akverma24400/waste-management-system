@@ -9,3 +9,6 @@ jobs:
   build-and-push:
     needs: code-lint
     uses: ./.github/workflows/cd.yml
+    secrets:
+      username: ${{ secrets.DOCKERHUB_USERNAME }}
+      password: ${{ secrets.DOCKERHUB_TOKEN }}
