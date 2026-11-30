@@ -7,10 +7,10 @@ on:
   #workflow_dispatch:
   workflow_call:
     secrets:
-        username:
-          required: true
-        password:
-          required: true
+      username:
+        required: true
+      password:
+        required: true
 
 permissions:
   contents: read
