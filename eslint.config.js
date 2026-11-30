@@ -22,12 +22,23 @@ module.exports = [
   },
 
   // Frontend files: Browser environment
-  {
-    files: ["frontend/**/*.js"],
-    languageOptions: {
-      globals: globals.browser,
+  // Frontend files: Browser environment
+{
+  files: ["frontend/**/*.js"],
+  languageOptions: {
+    globals: {
+      ...globals.browser,
+
+      // Shared functions from main.js
+      apiFetch: "readonly",
+      escapeHTML: "readonly",
+      formatStatusBadge: "readonly",
+      icon: "readonly",
+      showMessage: "readonly",
+      renderUserSummary: "readonly",
     },
   },
+},
 
   // ESLint configuration itself
   {

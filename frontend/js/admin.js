@@ -3,14 +3,14 @@
 document.addEventListener("DOMContentLoaded", async function () {
 
   /* clipboard fallback */
-  function fallbackCopy(text, btn) {
-    var ta = document.createElement("textarea");
-    ta.value = text; ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;";
-    document.body.appendChild(ta); ta.focus(); ta.select();
-    try { document.execCommand("copy"); if(btn){ btn.textContent="Copied!"; setTimeout(function(){ btn.textContent="Copy"; },2000); } }
-    catch(e) { if(btn) btn.textContent="Select & copy manually"; }
-    document.body.removeChild(ta);
-  }
+  // function fallbackCopy(text, btn) {
+  //   var ta = document.createElement("textarea");
+  //   ta.value = text; ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;";
+  //   document.body.appendChild(ta); ta.focus(); ta.select();
+  //   try { document.execCommand("copy"); if(btn){ btn.textContent="Copied!"; setTimeout(function(){ btn.textContent="Copy"; },2000); } }
+  //   catch { if(btn) btn.textContent="Select & copy manually"; }
+  //   document.body.removeChild(ta);
+  // }
 
   /* sidebar nav */
   var SECS = ["overview","users","reports","collections","create-collector"];

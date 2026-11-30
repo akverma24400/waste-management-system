@@ -49,7 +49,9 @@ app.use(
         ) {
           return callback(null, true);
         }
-      } catch {}
+      } catch {
+        // Ignore malformed origins and reject them below.
+      }
 
       return callback(null, false);
     },
@@ -115,7 +117,7 @@ const requirePageAuth = (requiredRole) => async (req, res, next) => {
 
     req.user = user;
     return next();
-  } catch (error) {
+  } catch {
     return res.redirect("/login.html");
   }
 };

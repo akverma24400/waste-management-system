@@ -13,7 +13,7 @@ test.before(async function connectTestDatabase() {
     await mongoose.connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/ecotrack", {
       serverSelectionTimeoutMS: 5000,
     });
-  } catch (error) {
+  } catch {
     // Ignore: database-optional smoke checks will surface any failure.
   }
 });

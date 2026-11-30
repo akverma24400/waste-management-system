@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* exported icon */
 /**
  * EcoTrack SVG icon helper.
  * Usage: icon("dashboard")  =>  <svg class="icon"><use href="/images/icons.svg#icon-dashboard"/></svg>

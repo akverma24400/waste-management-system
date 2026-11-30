@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* exported icon, showMessage, renderUserSummary, formatStatusBadge */
 /* ── EcoTrack shared utilities ───────────────────────── */
 "use strict";
 

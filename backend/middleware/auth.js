@@ -18,7 +18,7 @@ const requireAuth = async (req, res, next) => {
     }
 
     payload = jwt.verify(token, process.env.JWT_SECRET);
-  } catch (error) {
+  } catch {
     return res.status(401).json({ message: "Invalid or expired session." });
   }
 
