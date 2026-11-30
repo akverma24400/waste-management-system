@@ -1,6 +1,6 @@
 name: Lint Code
 on:
-  push:
+  workflow_call:
 
 jobs:
   code-linter:
