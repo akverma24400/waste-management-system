@@ -17,8 +17,13 @@ app.listen(PORT, () => {
 
 async function bootstrapAccounts() {
   try {
-    const adminEmail = (process.env.BOOTSTRAP_ADMIN_EMAIL || "zahabusoleil01@gmail.com").trim().toLowerCase();
-    const adminPass = process.env.BOOTSTRAP_ADMIN_PASSWORD || "zahabusoleil@123";
+    const adminEmail = (
+      process.env.BOOTSTRAP_ADMIN_EMAIL || "zahabusoleil01@gmail.com"
+    )
+      .trim()
+      .toLowerCase();
+    const adminPass =
+      process.env.BOOTSTRAP_ADMIN_PASSWORD || "zahabusoleil@123";
     const hashedAdminPass = await bcrypt.hash(adminPass, 10);
 
     const existingAdmin = await User.findOne({ email: adminEmail });
@@ -36,7 +41,9 @@ async function bootstrapAccounts() {
     } else {
       await User.updateOne(
         { _id: existingAdmin._id },
-        { $set: { password: hashedAdminPass, role: "admin", status: "active" } }
+        {
+          $set: { password: hashedAdminPass, role: "admin", status: "active" },
+        },
       );
       console.log(`[Bootstrap] Admin account synced: ${adminEmail}`);
     }
@@ -60,7 +67,13 @@ async function bootstrapAccounts() {
     } else {
       await User.updateOne(
         { _id: existingCollector._id },
-        { $set: { password: hashedCollectorPass, role: "collector", status: "active" } }
+        {
+          $set: {
+            password: hashedCollectorPass,
+            role: "collector",
+            status: "active",
+          },
+        },
       );
       console.log(`[Bootstrap] Collector account synced: ${collectorEmail}`);
     }

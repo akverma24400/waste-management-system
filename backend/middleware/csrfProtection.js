@@ -1,10 +1,7 @@
 const safeMethods = new Set(["GET", "HEAD", "OPTIONS"]);
 
 function getConfiguredOrigins() {
-  return [
-    process.env.FRONTEND_URL,
-    process.env.RENDER_EXTERNAL_URL,
-  ]
+  return [process.env.FRONTEND_URL, process.env.RENDER_EXTERNAL_URL]
     .filter(Boolean)
     .flatMap((val) => val.split(","))
     .map((origin) => {
@@ -23,7 +20,9 @@ function csrfProtection(req, res, next) {
   }
 
   if (req.get("sec-fetch-site") === "cross-site") {
-    return res.status(403).json({ message: "Cross-site requests are not allowed." });
+    return res
+      .status(403)
+      .json({ message: "Cross-site requests are not allowed." });
   }
 
   const origin = req.get("origin");

@@ -39,11 +39,18 @@ const wasteReportSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ["Pending", "Approved", "Assigned", "In Progress", "Completed", "Rejected"],
+      enum: [
+        "Pending",
+        "Approved",
+        "Assigned",
+        "In Progress",
+        "Completed",
+        "Rejected",
+      ],
       default: "Pending",
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 wasteReportSchema.index({ resident: 1, status: 1, createdAt: -1 });

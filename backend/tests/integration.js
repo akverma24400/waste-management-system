@@ -51,12 +51,18 @@ async function runIntegration() {
   let connected = false;
 
   try {
-    const databaseName = decodeURIComponent(new URL(process.env.MONGODB_URI).pathname.slice(1));
+    const databaseName = decodeURIComponent(
+      new URL(process.env.MONGODB_URI).pathname.slice(1),
+    );
     if (databaseName !== "ecotrack_integration_test") {
-      throw new Error("Integration tests may only use the ecotrack_integration_test database.");
+      throw new Error(
+        "Integration tests may only use the ecotrack_integration_test database.",
+      );
     }
 
-    await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
+    await mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 5000,
+    });
     connected = true;
     const appServer = app.listen(0);
     server = appServer;
@@ -113,10 +119,13 @@ async function runIntegration() {
     form.set("description", "A test report containing plastic waste.");
     form.set(
       "image",
-      new Blob([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], {
-        type: "image/png",
-      }),
-      "test.png"
+      new Blob(
+        [Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])],
+        {
+          type: "image/png",
+        },
+      ),
+      "test.png",
     );
     const created = await request(baseUrl, "/api/reports", {
       method: "POST",
@@ -134,10 +143,13 @@ async function runIntegration() {
         method: "PUT",
         cookie: residentCookie,
         body: { description: "Updated test report containing plastic waste." },
-      }
+      },
     );
     assert.equal(updatedReport.response.status, 200);
-    assert.equal(updatedReport.data.report.description, "Updated test report containing plastic waste.");
+    assert.equal(
+      updatedReport.data.report.description,
+      "Updated test report containing plastic waste.",
+    );
 
     const imagePath = `/api/reports/${created.data.report._id}/image`;
     const image = await request(baseUrl, imagePath, { cookie: residentCookie });
@@ -170,7 +182,7 @@ async function runIntegration() {
     const approval = await request(
       baseUrl,
       `/api/admin/reports/${created.data.report._id}/status`,
-      { method: "PATCH", cookie: adminCookie, body: { status: "Approved" } }
+      { method: "PATCH", cookie: adminCookie, body: { status: "Approved" } },
     );
     assert.equal(approval.response.status, 200);
 
@@ -181,47 +193,69 @@ async function runIntegration() {
         method: "PATCH",
         cookie: adminCookie,
         body: { status: "Assigned", collectorId: collector._id.toString() },
-      }
+      },
     );
     assert.equal(assignment.response.status, 200);
 
     const collectorLogin = await request(baseUrl, "/api/auth/login", {
       method: "POST",
-      body: { email: emails.collector, password: "integration-password-collector" },
+      body: {
+        email: emails.collector,
+        password: "integration-password-collector",
+      },
     });
     assert.equal(collectorLogin.response.status, 200);
     const collectorCookie = sessionCookie(collectorLogin.response);
-    const tasks = await request(baseUrl, "/api/collector/tasks", { cookie: collectorCookie });
+    const tasks = await request(baseUrl, "/api/collector/tasks", {
+      cookie: collectorCookie,
+    });
     assert.equal(tasks.response.status, 200);
     assert.equal(tasks.data.tasks.length, 1);
     const taskId = tasks.data.tasks[0]._id;
 
     const otherCollectorLogin = await request(baseUrl, "/api/auth/login", {
       method: "POST",
-      body: { email: emails.otherCollector, password: "integration-password-other" },
+      body: {
+        email: emails.otherCollector,
+        password: "integration-password-other",
+      },
     });
     const otherCollectorCookie = sessionCookie(otherCollectorLogin.response);
-    const deniedTask = await request(baseUrl, `/api/collector/tasks/${taskId}/status`, {
-      method: "PATCH",
-      cookie: otherCollectorCookie,
-      body: { status: "in_progress" },
-    });
+    const deniedTask = await request(
+      baseUrl,
+      `/api/collector/tasks/${taskId}/status`,
+      {
+        method: "PATCH",
+        cookie: otherCollectorCookie,
+        body: { status: "in_progress" },
+      },
+    );
     assert.equal(deniedTask.response.status, 404);
 
-    const started = await request(baseUrl, `/api/collector/tasks/${taskId}/status`, {
-      method: "PATCH",
-      cookie: collectorCookie,
-      body: { status: "in_progress" },
-    });
+    const started = await request(
+      baseUrl,
+      `/api/collector/tasks/${taskId}/status`,
+      {
+        method: "PATCH",
+        cookie: collectorCookie,
+        body: { status: "in_progress" },
+      },
+    );
     assert.equal(started.response.status, 200);
-    const completed = await request(baseUrl, `/api/collector/tasks/${taskId}/status`, {
-      method: "PATCH",
-      cookie: collectorCookie,
-      body: { status: "completed" },
-    });
+    const completed = await request(
+      baseUrl,
+      `/api/collector/tasks/${taskId}/status`,
+      {
+        method: "PATCH",
+        cookie: collectorCookie,
+        body: { status: "completed" },
+      },
+    );
     assert.equal(completed.response.status, 200);
 
-    const residentReports = await request(baseUrl, "/api/reports", { cookie: residentCookie });
+    const residentReports = await request(baseUrl, "/api/reports", {
+      cookie: residentCookie,
+    });
     assert.equal(residentReports.response.status, 200);
     assert.equal(residentReports.data.reports[0].status, "Completed");
     assert.equal(residentReports.data.reports[0].imageContentType, "image/png");
@@ -237,13 +271,19 @@ async function runIntegration() {
     });
     assert.equal(secondReport.response.status, 201);
     createdReportIds.push(secondReport.data.report._id);
-    const deletion = await request(baseUrl, `/api/reports/${secondReport.data.report._id}`, {
-      cookie: residentCookie,
-      method: "DELETE",
-    });
+    const deletion = await request(
+      baseUrl,
+      `/api/reports/${secondReport.data.report._id}`,
+      {
+        cookie: residentCookie,
+        method: "DELETE",
+      },
+    );
     assert.equal(deletion.response.status, 200);
 
-    console.log("Integration passed: resident registration and report CRUD, image upload/access, admin role checks and collector creation, assignment, collector isolation, and completion tracking.");
+    console.log(
+      "Integration passed: resident registration and report CRUD, image upload/access, admin role checks and collector creation, assignment, collector isolation, and completion tracking.",
+    );
   } finally {
     if (server) {
       server.closeAllConnections();
@@ -251,9 +291,13 @@ async function runIntegration() {
     }
 
     if (connected) {
-      const users = await User.find({ email: { $in: Object.values(emails) } }).select("_id");
+      const users = await User.find({
+        email: { $in: Object.values(emails) },
+      }).select("_id");
       createdUserIds.push(...users.map((user) => user._id));
-      const reports = await WasteReport.find({ resident: { $in: createdUserIds } }).select("_id");
+      const reports = await WasteReport.find({
+        resident: { $in: createdUserIds },
+      }).select("_id");
       createdReportIds.push(...reports.map((report) => report._id));
 
       if (createdReportIds.length) {

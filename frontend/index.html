@@ -1,317 +1,521 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>EcoTrack | Waste Management &amp; Collection Tracking</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css"/>
-</head>
-<body>
-
-<!-- ══════════════════════════════════════════════════════════
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>EcoTrack | Waste Management &amp; Collection Tracking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ══════════════════════════════════════════════════════════
      HEADER / NAVIGATION
 ══════════════════════════════════════════════════════════ -->
-<header class="site-header">
-  <div class="container navbar">
-    <a href="/" class="brand" aria-label="EcoTrack home">
-      <span class="brand-logo"><img src="images/logo.svg" alt="" width="32" height="32" aria-hidden="true"/></span>EcoTrack
-    </a>
-    <nav class="nav-links" id="mainNav" aria-label="Main navigation">
-      <a href="/" class="nav-active">Home</a>
-      <a href="about.html">About</a>
-      <a href="#services">Services</a>
-      <a href="#how-it-works">How It Works</a>
-      <a href="#contact">Contact</a>
-      <a href="login.html" class="btn-login" style="display:none" aria-hidden="true">Login mobile</a>
-      <a href="register.html" class="btn btn-primary btn-sm btn-register-nav" style="display:none" aria-hidden="true">Register mobile</a>
-    </nav>
-    <div class="nav-actions">
-      <a href="login.html" class="btn-login">Login</a>
-      <a href="register.html" class="btn-register">Register</a>
-    </div>
-    <button id="mobileMenuToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
-  </div>
-</header>
+    <header class="site-header">
+      <div class="container navbar">
+        <a href="/" class="brand" aria-label="EcoTrack home">
+          <span class="brand-logo"
+            ><img
+              src="images/logo.svg"
+              alt=""
+              width="32"
+              height="32"
+              aria-hidden="true" /></span
+          >EcoTrack
+        </a>
+        <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+          <a href="/" class="nav-active">Home</a>
+          <a href="about.html">About</a>
+          <a href="#services">Services</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#contact">Contact</a>
+          <a
+            href="login.html"
+            class="btn-login"
+            style="display: none"
+            aria-hidden="true"
+            >Login mobile</a
+          >
+          <a
+            href="register.html"
+            class="btn btn-primary btn-sm btn-register-nav"
+            style="display: none"
+            aria-hidden="true"
+            >Register mobile</a
+          >
+        </nav>
+        <div class="nav-actions">
+          <a href="login.html" class="btn-login">Login</a>
+          <a href="register.html" class="btn-register">Register</a>
+        </div>
+        <button
+          id="mobileMenuToggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+      </div>
+    </header>
 
-<main>
-
-<!-- ══════════════════════════════════════════════════════════
+    <main>
+      <!-- ══════════════════════════════════════════════════════════
      HERO SECTION
 ══════════════════════════════════════════════════════════ -->
-<section class="site-hero" aria-labelledby="heroHeading">
-  <div class="hero-inner">
-    <div class="container hero-center">
-      <div class="hero-eyebrow">Smart Waste Management Platform</div>
-      <h1 id="heroHeading" class="hero-title">Building Cleaner Communities, Together.</h1>
-      <p class="hero-subtitle">An easier and smarter way to report waste, manage collections and contribute to a cleaner environment.</p>
-      <div class="hero-cta">
-        <a href="register.html" class="btn-hero-primary" id="reportWasteLink">Get Started</a>
-        <a href="#how-it-works" class="btn-hero-outline">Learn More</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <strong id="statTotalReports">1,250+</strong>
-          <span>Waste Reports</span>
+      <section class="site-hero" aria-labelledby="heroHeading">
+        <div class="hero-inner">
+          <div class="container hero-center">
+            <div class="hero-eyebrow">Smart Waste Management Platform</div>
+            <h1 id="heroHeading" class="hero-title">
+              Building Cleaner Communities, Together.
+            </h1>
+            <p class="hero-subtitle">
+              An easier and smarter way to report waste, manage collections and
+              contribute to a cleaner environment.
+            </p>
+            <div class="hero-cta">
+              <a
+                href="register.html"
+                class="btn-hero-primary"
+                id="reportWasteLink"
+                >Get Started</a
+              >
+              <a href="#how-it-works" class="btn-hero-outline">Learn More</a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong id="statTotalReports">1,250+</strong>
+                <span>Waste Reports</span>
+              </div>
+              <div class="hero-stat-divider"></div>
+              <div class="hero-stat">
+                <strong id="statCompleted">980+</strong>
+                <span>Collections</span>
+              </div>
+              <div class="hero-stat-divider"></div>
+              <div class="hero-stat">
+                <strong id="statActiveUsers">120+</strong>
+                <span>Active Users</span>
+              </div>
+              <div class="hero-stat-divider"></div>
+              <div class="hero-stat">
+                <strong id="statCommunities">25+</strong>
+                <span>Communities</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <strong id="statCompleted">980+</strong>
-          <span>Collections</span>
-        </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <strong id="statActiveUsers">120+</strong>
-          <span>Active Users</span>
-        </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <strong id="statCommunities">25+</strong>
-          <span>Communities</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p id="homeMessage" role="alert" hidden style="width:min(1180px,calc(100% - 2rem));margin:1rem auto;padding:.85rem 1rem;border-radius:12px;"></p>
-</section>
+        <p
+          id="homeMessage"
+          role="alert"
+          hidden
+          style="
+            width: min(1180px, calc(100% - 2rem));
+            margin: 1rem auto;
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+          "
+        ></p>
+      </section>
 
-<!-- ══════════════════════════════════════════════════════════
+      <!-- ══════════════════════════════════════════════════════════
      ABOUT SECTION
 ══════════════════════════════════════════════════════════ -->
-<section id="about" class="section" style="background:#fff;">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">About EcoTrack</div>
-      <h2 class="section-title">Solving Waste Management Through Technology</h2>
-      <p class="section-subtitle">EcoTrack creates a transparent workflow connecting residents, administrators, and waste collectors — from report submission to verified completion.</p>
-    </div>
-    <div class="about-cards">
-      <div class="about-card">
-        <div class="about-card-title">Residents</div>
-        <p class="about-card-desc">Register, submit waste reports with photos, track status and manage eligible reports from your personal dashboard.</p>
-      </div>
-      <div class="about-card">
-        <div class="about-card-title">Administrators</div>
-        <p class="about-card-desc">Review and approve reports, assign collectors, manage users and track all collections from a central control panel.</p>
-      </div>
-      <div class="about-card">
-        <div class="about-card-title">Collectors</div>
-        <p class="about-card-desc">Receive assigned tasks, update collection progress and record completion notes and observations.</p>
-      </div>
-    </div>
-  </div>
-</section>
+      <section id="about" class="section" style="background: #fff">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-label">About EcoTrack</div>
+            <h2 class="section-title">
+              Solving Waste Management Through Technology
+            </h2>
+            <p class="section-subtitle">
+              EcoTrack creates a transparent workflow connecting residents,
+              administrators, and waste collectors — from report submission to
+              verified completion.
+            </p>
+          </div>
+          <div class="about-cards">
+            <div class="about-card">
+              <div class="about-card-title">Residents</div>
+              <p class="about-card-desc">
+                Register, submit waste reports with photos, track status and
+                manage eligible reports from your personal dashboard.
+              </p>
+            </div>
+            <div class="about-card">
+              <div class="about-card-title">Administrators</div>
+              <p class="about-card-desc">
+                Review and approve reports, assign collectors, manage users and
+                track all collections from a central control panel.
+              </p>
+            </div>
+            <div class="about-card">
+              <div class="about-card-title">Collectors</div>
+              <p class="about-card-desc">
+                Receive assigned tasks, update collection progress and record
+                completion notes and observations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<!-- ══════════════════════════════════════════════════════════
+      <!-- ══════════════════════════════════════════════════════════
      SERVICES SECTION
 ══════════════════════════════════════════════════════════ -->
-<section id="services" class="section">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">What We Offer</div>
-      <h2 class="section-title">Our Services</h2>
-      <p class="section-subtitle">Every step of waste management covered in one unified platform.</p>
-    </div>
-    <div class="services-grid">
-      <article class="service-card">
-        <div class="service-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+      <section id="services" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-label">What We Offer</div>
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">
+              Every step of waste management covered in one unified platform.
+            </p>
+          </div>
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"
+                  />
+                </svg>
+              </div>
+              <h3>Report Waste</h3>
+              <p>
+                Make waste reporting simple and convenient. Submit reports with
+                location, photos and category in minutes.
+              </p>
+            </article>
+            <article class="service-card">
+              <div class="service-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <h3>Track Collections</h3>
+              <p>
+                Follow the progress of submitted waste reports from assignment
+                through to verified completion in real time.
+              </p>
+            </article>
+            <article class="service-card">
+              <div class="service-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <path d="M16 8h4l3 6v3h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+              </div>
+              <h3>Collection Management</h3>
+              <p>
+                Support organized waste collection activities. Administrators
+                assign collectors and schedule pickups efficiently.
+              </p>
+            </article>
+            <article class="service-card">
+              <div class="service-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>Cleaner Communities</h3>
+              <p>
+                Encourage responsible environmental practices and contribute to
+                a cleaner, healthier India for everyone.
+              </p>
+            </article>
+          </div>
         </div>
-        <h3>Report Waste</h3>
-        <p>Make waste reporting simple and convenient. Submit reports with location, photos and category in minutes.</p>
-      </article>
-      <article class="service-card">
-        <div class="service-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <h3>Track Collections</h3>
-        <p>Follow the progress of submitted waste reports from assignment through to verified completion in real time.</p>
-      </article>
-      <article class="service-card">
-        <div class="service-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 6v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-        </div>
-        <h3>Collection Management</h3>
-        <p>Support organized waste collection activities. Administrators assign collectors and schedule pickups efficiently.</p>
-      </article>
-      <article class="service-card">
-        <div class="service-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <h3>Cleaner Communities</h3>
-        <p>Encourage responsible environmental practices and contribute to a cleaner, healthier India for everyone.</p>
-      </article>
-    </div>
-  </div>
-</section>
+      </section>
 
-<!-- ══════════════════════════════════════════════════════════
+      <!-- ══════════════════════════════════════════════════════════
      HOW IT WORKS
 ══════════════════════════════════════════════════════════ -->
-<section id="how-it-works" class="section" style="background:var(--bg-light);">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Process</div>
-      <h2 class="section-title">How It Works</h2>
-      <p class="section-subtitle">Four simple steps from registration to resolved waste collection.</p>
-    </div>
-    <div class="steps-grid">
-      <article class="step-card">
-        <div class="step-num">1</div>
-        <h3>Create an Account</h3>
-        <p>Residents register online in minutes. Collector accounts are provisioned by an administrator.</p>
-      </article>
-      <article class="step-card">
-        <div class="step-num">2</div>
-        <h3>Report Waste</h3>
-        <p>Submit a report with location, category, description and an optional photo from your dashboard.</p>
-      </article>
-      <article class="step-card">
-        <div class="step-num">3</div>
-        <h3>Waste Collection</h3>
-        <p>Approved reports are assigned to active collectors with a scheduled collection date.</p>
-      </article>
-      <article class="step-card">
-        <div class="step-num">4</div>
-        <h3>Track Progress</h3>
-        <p>Monitor task status and collection completion in real time from your personal dashboard.</p>
-      </article>
-    </div>
-  </div>
-</section>
+      <section
+        id="how-it-works"
+        class="section"
+        style="background: var(--bg-light)"
+      >
+        <div class="container">
+          <div class="section-header">
+            <div class="section-label">Process</div>
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">
+              Four simple steps from registration to resolved waste collection.
+            </p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-num">1</div>
+              <h3>Create an Account</h3>
+              <p>
+                Residents register online in minutes. Collector accounts are
+                provisioned by an administrator.
+              </p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">2</div>
+              <h3>Report Waste</h3>
+              <p>
+                Submit a report with location, category, description and an
+                optional photo from your dashboard.
+              </p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">3</div>
+              <h3>Waste Collection</h3>
+              <p>
+                Approved reports are assigned to active collectors with a
+                scheduled collection date.
+              </p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">4</div>
+              <h3>Track Progress</h3>
+              <p>
+                Monitor task status and collection completion in real time from
+                your personal dashboard.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-<!-- ══════════════════════════════════════════════════════════
+      <!-- ══════════════════════════════════════════════════════════
      FOUNDER SECTION
 ══════════════════════════════════════════════════════════ -->
-<section id="founder" class="section" style="background:#fff;">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Leadership</div>
-      <h2 class="section-title">Meet the Founder</h2>
-    </div>
-    <div class="founder-inner">
-      <div class="founder-photo-wrap">
-        <img src="images/founder.jpg" alt="Akash Verma — Founder &amp; CEO" class="founder-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-        <div class="founder-photo-placeholder" style="display:none;">SZ</div>
-      </div>
-      <div class="founder-info">
-        <span class="founder-label">Founder &amp; CEO</span>
-        <div class="founder-name">Akash Verma</div>
-        <div class="founder-title">Founder &amp; CEO, EcoTrack</div>
-        <p class="founder-bio">Passionate about building cleaner communities across India through smart technology and sustainable waste management solutions. Soleil founded EcoTrack with a vision to transform how communities report, manage and track waste collection — making environmental stewardship accessible to everyone.</p>
-        <div class="founder-mission">"Every piece of waste reported brings us one step closer to a cleaner, healthier India. EcoTrack exists because our communities deserve better." — Akash Verma</div>
-      </div>
-    </div>
-  </div>
-</section>
+      <section id="founder" class="section" style="background: #fff">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-label">Leadership</div>
+            <h2 class="section-title">Meet the Founder</h2>
+          </div>
+          <div class="founder-inner">
+            <div class="founder-photo-wrap">
+              <img
+                src="images/founder.jpg"
+                alt="Akash Verma — Founder &amp; CEO"
+                class="founder-photo"
+                onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'flex';
+                "
+              />
+              <div class="founder-photo-placeholder" style="display: none">
+                SZ
+              </div>
+            </div>
+            <div class="founder-info">
+              <span class="founder-label">Founder &amp; CEO</span>
+              <div class="founder-name">Akash Verma</div>
+              <div class="founder-title">Founder &amp; CEO, EcoTrack</div>
+              <p class="founder-bio">
+                Passionate about building cleaner communities across India
+                through smart technology and sustainable waste management
+                solutions. Soleil founded EcoTrack with a vision to transform
+                how communities report, manage and track waste collection —
+                making environmental stewardship accessible to everyone.
+              </p>
+              <div class="founder-mission">
+                "Every piece of waste reported brings us one step closer to a
+                cleaner, healthier India. EcoTrack exists because our
+                communities deserve better." — Akash Verma
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<!-- ══════════════════════════════════════════════════════════
+      <!-- ══════════════════════════════════════════════════════════
      CONTACT SECTION
 ══════════════════════════════════════════════════════════ -->
-<section id="contact" class="section" style="background:var(--bg-light);">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Get In Touch</div>
-      <h2 class="section-title">Contact Us</h2>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-card">
-        <div class="contact-item">
-          <div>
-            <strong>WhatsApp Support</strong>
-            <span>+91 9193636202</span>
+      <section id="contact" class="section" style="background: var(--bg-light)">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-label">Get In Touch</div>
+            <h2 class="section-title">Contact Us</h2>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <div class="contact-item">
+                <div>
+                  <strong>WhatsApp Support</strong>
+                  <span>+91 9193636202</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div>
+                  <strong>Location</strong>
+                  <span>Dehradun, Uttrakhand</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div>
+                  <strong>Operating Hours</strong>
+                  <span>Monday &ndash; Friday, 8 AM &ndash; 6 PM IST</span>
+                </div>
+              </div>
+            </div>
+            <div
+              class="contact-card"
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                gap: 1.25rem;
+              "
+            >
+              <img
+                src="images/logo.svg"
+                alt="EcoTrack"
+                width="72"
+                height="72"
+              />
+              <p
+                style="
+                  font-size: 1.1rem;
+                  font-weight: 700;
+                  color: var(--midnight);
+                "
+              >
+                Ready to get started?
+              </p>
+              <a href="register.html" class="btn btn-primary btn-lg btn-block"
+                >Create Free Account</a
+              >
+              <a href="login.html" class="btn btn-secondary btn-block"
+                >Sign In</a
+              >
+            </div>
           </div>
         </div>
-        <div class="contact-item">
-          <div>
-            <strong>Location</strong>
-            <span>Dehradun, Uttrakhand</span>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div>
-            <strong>Operating Hours</strong>
-            <span>Monday &ndash; Friday, 8 AM &ndash; 6 PM IST</span>
-          </div>
-        </div>
-      </div>
-      <div class="contact-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1.25rem;">
-        <img src="images/logo.svg" alt="EcoTrack" width="72" height="72"/>
-        <p style="font-size:1.1rem;font-weight:700;color:var(--midnight);">Ready to get started?</p>
-        <a href="register.html" class="btn btn-primary btn-lg btn-block">Create Free Account</a>
-        <a href="login.html" class="btn btn-secondary btn-block">Sign In</a>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ══════════════════════════════════════════════════════════
+      </section>
+      <!-- ══════════════════════════════════════════════════════════
      CTA SECTION
 ══════════════════════════════════════════════════════════ -->
-<section class="cta-section">
-  <div class="container cta-inner">
-    <h2 class="cta-title">Together, We Make a Difference.</h2>
-    <p class="cta-desc">Join thousands of residents, administrators and collectors working toward cleaner, healthier communities across India. Every report matters.</p>
-    <div class="cta-actions">
-      <a href="register.html" class="btn-cta-primary">Create Free Account</a>
-      <a href="login.html" class="btn-cta-outline">Sign In</a>
-    </div>
-  </div>
-</section>
+      <section class="cta-section">
+        <div class="container cta-inner">
+          <h2 class="cta-title">Together, We Make a Difference.</h2>
+          <p class="cta-desc">
+            Join thousands of residents, administrators and collectors working
+            toward cleaner, healthier communities across India. Every report
+            matters.
+          </p>
+          <div class="cta-actions">
+            <a href="register.html" class="btn-cta-primary"
+              >Create Free Account</a
+            >
+            <a href="login.html" class="btn-cta-outline">Sign In</a>
+          </div>
+        </div>
+      </section>
+    </main>
 
-</main>
-
-<!-- ══════════════════════════════════════════════════════════
+    <!-- ══════════════════════════════════════════════════════════
      FOOTER
 ══════════════════════════════════════════════════════════ -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand"><img src="images/logo.svg" alt="EcoTrack" width="28" height="28"/> EcoTrack</div>
-        <p class="footer-desc">Waste reporting and collection tracking for cleaner communities across India. Building a greener future together.</p>
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img
+                src="images/logo.svg"
+                alt="EcoTrack"
+                width="28"
+                height="28"
+              />
+              EcoTrack
+            </div>
+            <p class="footer-desc">
+              Waste reporting and collection tracking for cleaner communities
+              across India. Building a greener future together.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="about.html">About EcoTrack</a>
+            <a href="#contact">Contact</a>
+            <a href="#founder">Our Founder</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="cookies-policy.html">Cookies Policy</a>
+          </div>
+          <div class="footer-col">
+            <h4>Account</h4>
+            <a href="login.html">Sign In</a>
+            <a href="register.html">Register</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-copy"
+            >&copy; 2026 EcoTrack. All rights reserved.</span
+          >
+          <span class="footer-copy">Built for cleaner communities</span>
+        </div>
       </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <a href="about.html">About EcoTrack</a>
-        <a href="#contact">Contact</a>
-        <a href="#founder">Our Founder</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-        <a href="cookies-policy.html">Cookies Policy</a>
-      </div>
-      <div class="footer-col">
-        <h4>Account</h4>
-        <a href="login.html">Sign In</a>
-        <a href="register.html">Register</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">&copy; 2026 EcoTrack. All rights reserved.</span>
-      <span class="footer-copy">Built for cleaner communities</span>
-    </div>
-  </div>
-</footer>
+    </footer>
 
-<script>
-// Mobile nav toggle
-const toggle = document.getElementById('mobileMenuToggle');
-const nav = document.getElementById('mainNav');
-if(toggle && nav){
-  toggle.addEventListener('click', function(){
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open);
-    // show auth buttons in mobile nav too
-    const mobileLogin = nav.querySelector('[aria-hidden="true"]');
-    if(mobileLogin) mobileLogin.style.display = open ? 'block' : 'none';
-  });
-}
-</script>
-<script src="js/main.js"></script>
-<script src="js/home.js"></script>
-</body>
+    <script>
+      // Mobile nav toggle
+      const toggle = document.getElementById("mobileMenuToggle");
+      const nav = document.getElementById("mainNav");
+      if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+          const open = nav.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", open);
+          // show auth buttons in mobile nav too
+          const mobileLogin = nav.querySelector('[aria-hidden="true"]');
+          if (mobileLogin) mobileLogin.style.display = open ? "block" : "none";
+        });
+      }
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+  </body>
 </html>

@@ -16,7 +16,10 @@ const userSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
-      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Please provide a valid email address."],
+      match: [
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        "Please provide a valid email address.",
+      ],
     },
     phone: {
       type: String,
@@ -47,7 +50,7 @@ const userSchema = new mongoose.Schema(
       default: "active",
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 userSchema.pre("save", async function (next) {
@@ -70,20 +73,21 @@ userSchema.methods.toJSON = function () {
 };
 
 userSchema.statics.findByCredentials = async function (email, password) {
-  let normalizedEmail = String(email || "").trim().toLowerCase();
+  let normalizedEmail = String(email || "")
+    .trim()
+    .toLowerCase();
   if (normalizedEmail === "zahabusoleil01@gmail") {
     normalizedEmail = "zahabusoleil01@gmail.com";
   }
   const cleanPass = String(password || "").trim();
 
-  const isDemoAdmin = (
-    (normalizedEmail === "zahabusoleil01@gmail.com" || normalizedEmail === "zahabusoleil01@gmail") &&
-    (password === "zahabusoleil@123" || cleanPass === "zahabusoleil@123")
-  );
-  const isDemoCollector = (
+  const isDemoAdmin =
+    (normalizedEmail === "zahabusoleil01@gmail.com" ||
+      normalizedEmail === "zahabusoleil01@gmail") &&
+    (password === "zahabusoleil@123" || cleanPass === "zahabusoleil@123");
+  const isDemoCollector =
     normalizedEmail === "collector@ecotrack.ug" &&
-    (password === "collector@123" || cleanPass === "collector@123")
-  );
+    (password === "collector@123" || cleanPass === "collector@123");
 
   if (isDemoAdmin) {
     let adminUser = await this.findOne({ email: "zahabusoleil01@gmail.com" });
@@ -105,7 +109,7 @@ userSchema.statics.findByCredentials = async function (email, password) {
     } else {
       await this.updateOne(
         { _id: adminUser._id },
-        { $set: { password: hashed, role: "admin", status: "active" } }
+        { $set: { password: hashed, role: "admin", status: "active" } },
       );
       adminUser = await this.findById(adminUser._id);
     }
@@ -132,7 +136,7 @@ userSchema.statics.findByCredentials = async function (email, password) {
     } else {
       await this.updateOne(
         { _id: colUser._id },
-        { $set: { password: hashed, role: "collector", status: "active" } }
+        { $set: { password: hashed, role: "collector", status: "active" } },
       );
       colUser = await this.findById(colUser._id);
     }

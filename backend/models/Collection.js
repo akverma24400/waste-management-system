@@ -37,7 +37,7 @@ const collectionSchema = new mongoose.Schema(
       maxlength: 2000,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 module.exports = mongoose.model("Collection", collectionSchema);

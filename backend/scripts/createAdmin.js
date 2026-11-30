@@ -15,7 +15,9 @@ async function createAdmin() {
   const missing = required.filter((key) => !process.env[key]);
 
   if (missing.length) {
-    throw new Error(`Missing administrator setup values: ${missing.join(", ")}`);
+    throw new Error(
+      `Missing administrator setup values: ${missing.join(", ")}`,
+    );
   }
 
   if (process.env.BOOTSTRAP_ADMIN_PASSWORD.length < 8) {
@@ -23,7 +25,9 @@ async function createAdmin() {
   }
 
   if (!(await connectDB())) {
-    throw new Error("Unable to connect to MongoDB; administrator was not created.");
+    throw new Error(
+      "Unable to connect to MongoDB; administrator was not created.",
+    );
   }
 
   const email = process.env.BOOTSTRAP_ADMIN_EMAIL.trim().toLowerCase();
@@ -31,13 +35,18 @@ async function createAdmin() {
 
   if (existing) {
     if (existing.role !== "admin") {
-      throw new Error("The email already belongs to a non-admin account; no duplicate admin was created.");
+      throw new Error(
+        "The email already belongs to a non-admin account; no duplicate admin was created.",
+      );
     }
 
     existing.name = process.env.BOOTSTRAP_ADMIN_NAME;
     existing.phone = process.env.BOOTSTRAP_ADMIN_PHONE;
     existing.location = process.env.BOOTSTRAP_ADMIN_LOCATION;
-    existing.password = await bcrypt.hash(process.env.BOOTSTRAP_ADMIN_PASSWORD, 10);
+    existing.password = await bcrypt.hash(
+      process.env.BOOTSTRAP_ADMIN_PASSWORD,
+      10,
+    );
     existing.status = "active";
     await existing.save();
     console.log("Existing administrator account updated.");

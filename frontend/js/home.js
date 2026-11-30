@@ -30,7 +30,8 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.assign(dashboards[user.role] || "/login.html");
     } catch (error) {
       const message = document.getElementById("homeMessage");
-      message.textContent = error.message || "Unable to continue. Please try again.";
+      message.textContent =
+        error.message || "Unable to continue. Please try again.";
       message.hidden = false;
     } finally {
       reportLink.removeAttribute("aria-busy");

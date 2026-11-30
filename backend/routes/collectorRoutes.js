@@ -1,5 +1,8 @@
 const express = require("express");
-const { getAssignedTasks, updateTaskStatus } = require("../controllers/collectorController");
+const {
+  getAssignedTasks,
+  updateTaskStatus,
+} = require("../controllers/collectorController");
 const { requireAuth, requireRole } = require("../middleware/auth");
 const { body, param, validationResult } = require("express-validator");
 
@@ -20,7 +23,7 @@ router.patch(
     }
     next();
   },
-  updateTaskStatus
+  updateTaskStatus,
 );
 
 module.exports = router;

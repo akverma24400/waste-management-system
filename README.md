@@ -26,6 +26,7 @@ EcoTrack is a web application for resident waste reports, administrator assignme
    ```
 
    The command refuses to overwrite an existing account. Remove the bootstrap password from `.env` after account creation.
+
 6. Start EcoTrack:
 
    ```powershell
@@ -70,25 +71,25 @@ Public registration only creates resident accounts. Authorization is enforced by
 
 All API routes are under `/api`.
 
-| Method | Route | Access | Purpose |
-|---|---|---|---|
-| GET | `/health` | Public | Service and MongoDB status |
-| POST | `/auth/register` | Public | Register a resident |
-| POST | `/auth/login` | Public, rate-limited | Sign in |
-| POST | `/auth/logout` | Public | Clear the session cookie |
-| GET | `/auth/me` | Signed in | Read current account |
-| GET/POST | `/reports` | Resident; GET also admin | List authorized reports / create resident report |
-| PUT/DELETE | `/reports/:id` | Resident or admin; owner/status rules apply | Edit/delete eligible report |
-| GET | `/reports/:id/image` | Owner, admin, or assigned collector | Read an uploaded report photo |
-| GET | `/admin/stats` | Admin | Read database-backed statistics |
-| GET | `/admin/users` | Admin | List users (optional `role` filter) |
-| PATCH | `/admin/users/:id/status` | Admin | Activate/deactivate resident or collector |
-| POST | `/admin/collectors` | Admin | Create a collector account |
-| GET | `/admin/reports` | Admin | List reports for review |
-| PATCH | `/admin/reports/:id/status` | Admin | Approve/reject pending reports or assign approved reports |
-| GET | `/admin/collections` | Admin | View collection assignments and progress |
-| GET | `/collector/tasks` | Collector | View tasks assigned to the signed-in collector |
-| PATCH | `/collector/tasks/:id/status` | Assigned collector | Update task progress and notes |
+| Method     | Route                         | Access                                      | Purpose                                                   |
+| ---------- | ----------------------------- | ------------------------------------------- | --------------------------------------------------------- |
+| GET        | `/health`                     | Public                                      | Service and MongoDB status                                |
+| POST       | `/auth/register`              | Public                                      | Register a resident                                       |
+| POST       | `/auth/login`                 | Public, rate-limited                        | Sign in                                                   |
+| POST       | `/auth/logout`                | Public                                      | Clear the session cookie                                  |
+| GET        | `/auth/me`                    | Signed in                                   | Read current account                                      |
+| GET/POST   | `/reports`                    | Resident; GET also admin                    | List authorized reports / create resident report          |
+| PUT/DELETE | `/reports/:id`                | Resident or admin; owner/status rules apply | Edit/delete eligible report                               |
+| GET        | `/reports/:id/image`          | Owner, admin, or assigned collector         | Read an uploaded report photo                             |
+| GET        | `/admin/stats`                | Admin                                       | Read database-backed statistics                           |
+| GET        | `/admin/users`                | Admin                                       | List users (optional `role` filter)                       |
+| PATCH      | `/admin/users/:id/status`     | Admin                                       | Activate/deactivate resident or collector                 |
+| POST       | `/admin/collectors`           | Admin                                       | Create a collector account                                |
+| GET        | `/admin/reports`              | Admin                                       | List reports for review                                   |
+| PATCH      | `/admin/reports/:id/status`   | Admin                                       | Approve/reject pending reports or assign approved reports |
+| GET        | `/admin/collections`          | Admin                                       | View collection assignments and progress                  |
+| GET        | `/collector/tasks`            | Collector                                   | View tasks assigned to the signed-in collector            |
+| PATCH      | `/collector/tasks/:id/status` | Assigned collector                          | Update task progress and notes                            |
 
 Authentication uses an HttpOnly, SameSite cookie. Login is rate-limited; mutation requests with cross-site origins are rejected. Set `FRONTEND_URL` to the exact origin(s) that should be allowed.
 

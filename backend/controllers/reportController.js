@@ -7,7 +7,9 @@ const { detectImageType } = require("../middleware/reportImageUpload");
 const getReports = async (req, res, next) => {
   try {
     if (mongoose.connection.readyState !== 1) {
-      return res.status(503).json({ message: "Database is unavailable. Please try again later." });
+      return res
+        .status(503)
+        .json({ message: "Database is unavailable. Please try again later." });
     }
 
     let query = {};
@@ -29,14 +31,20 @@ const getReports = async (req, res, next) => {
 const createReport = async (req, res, next) => {
   try {
     if (mongoose.connection.readyState !== 1) {
-      return res.status(503).json({ message: "Database is unavailable. Please try again later." });
+      return res
+        .status(503)
+        .json({ message: "Database is unavailable. Please try again later." });
     }
 
     let imageContentType;
     if (req.file) {
       imageContentType = detectImageType(req.file.buffer);
       if (!imageContentType || imageContentType !== req.file.mimetype) {
-        return res.status(400).json({ message: "The uploaded file is not a valid supported image." });
+        return res
+          .status(400)
+          .json({
+            message: "The uploaded file is not a valid supported image.",
+          });
       }
     }
 
@@ -51,9 +59,17 @@ const createReport = async (req, res, next) => {
       status: "Pending",
     });
 
-    await logAudit("waste_report_created", req.user._id, { reportId: report._id.toString() }, "WasteReport", report._id.toString());
+    await logAudit(
+      "waste_report_created",
+      req.user._id,
+      { reportId: report._id.toString() },
+      "WasteReport",
+      report._id.toString(),
+    );
 
-    res.status(201).json({ message: "Waste report submitted successfully.", report });
+    res
+      .status(201)
+      .json({ message: "Waste report submitted successfully.", report });
   } catch (error) {
     next(error);
   }
@@ -62,15 +78,22 @@ const createReport = async (req, res, next) => {
 const getReportImage = async (req, res, next) => {
   try {
     if (mongoose.connection.readyState !== 1) {
-      return res.status(503).json({ message: "Database is unavailable. Please try again later." });
+      return res
+        .status(503)
+        .json({ message: "Database is unavailable. Please try again later." });
     }
 
-    const report = await WasteReport.findById(req.params.id).select("+imageData +imageContentType");
+    const report = await WasteReport.findById(req.params.id).select(
+      "+imageData +imageContentType",
+    );
     if (!report || !report.imageData || !report.imageContentType) {
       return res.status(404).json({ message: "Report image not found." });
     }
 
-    if (req.user.role === "resident" && report.resident.toString() !== req.user._id.toString()) {
+    if (
+      req.user.role === "resident" &&
+      report.resident.toString() !== req.user._id.toString()
+    ) {
       return res.status(404).json({ message: "Report image not found." });
     }
 
@@ -100,7 +123,9 @@ const getReportImage = async (req, res, next) => {
 const updateReport = async (req, res, next) => {
   try {
     if (mongoose.connection.readyState !== 1) {
-      return res.status(503).json({ message: "Database is unavailable. Please try again later." });
+      return res
+        .status(503)
+        .json({ message: "Database is unavailable. Please try again later." });
     }
 
     const report = await WasteReport.findById(req.params.id);
@@ -108,18 +133,30 @@ const updateReport = async (req, res, next) => {
       return res.status(404).json({ message: "Waste report not found." });
     }
 
-    if (req.user.role === "resident" && report.resident.toString() !== req.user._id.toString()) {
+    if (
+      req.user.role === "resident" &&
+      report.resident.toString() !== req.user._id.toString()
+    ) {
       return res.status(403).json({ message: "You cannot edit this report." });
     }
 
-    if (req.user.role === "resident" && !["Pending", "Rejected"].includes(report.status)) {
-      return res.status(403).json({ message: "This report can no longer be edited." });
+    if (
+      req.user.role === "resident" &&
+      !["Pending", "Rejected"].includes(report.status)
+    ) {
+      return res
+        .status(403)
+        .json({ message: "This report can no longer be edited." });
     }
 
     if (req.file) {
       const imageContentType = detectImageType(req.file.buffer);
       if (!imageContentType || imageContentType !== req.file.mimetype) {
-        return res.status(400).json({ message: "The uploaded file is not a valid supported image." });
+        return res
+          .status(400)
+          .json({
+            message: "The uploaded file is not a valid supported image.",
+          });
       }
       report.imageData = req.file.buffer;
       report.imageContentType = imageContentType;
@@ -142,9 +179,17 @@ const updateReport = async (req, res, next) => {
 
     await report.save();
 
-    await logAudit("waste_report_updated", req.user._id, { reportId: report._id.toString() }, "WasteReport", report._id.toString());
+    await logAudit(
+      "waste_report_updated",
+      req.user._id,
+      { reportId: report._id.toString() },
+      "WasteReport",
+      report._id.toString(),
+    );
 
-    res.status(200).json({ message: "Waste report updated successfully.", report });
+    res
+      .status(200)
+      .json({ message: "Waste report updated successfully.", report });
   } catch (error) {
     next(error);
   }
@@ -153,7 +198,9 @@ const updateReport = async (req, res, next) => {
 const deleteReport = async (req, res, next) => {
   try {
     if (mongoose.connection.readyState !== 1) {
-      return res.status(503).json({ message: "Database is unavailable. Please try again later." });
+      return res
+        .status(503)
+        .json({ message: "Database is unavailable. Please try again later." });
     }
 
     const report = await WasteReport.findById(req.params.id);
@@ -161,18 +208,34 @@ const deleteReport = async (req, res, next) => {
       return res.status(404).json({ message: "Waste report not found." });
     }
 
-    if (req.user.role === "resident" && report.resident.toString() !== req.user._id.toString()) {
-      return res.status(403).json({ message: "You cannot delete this report." });
+    if (
+      req.user.role === "resident" &&
+      report.resident.toString() !== req.user._id.toString()
+    ) {
+      return res
+        .status(403)
+        .json({ message: "You cannot delete this report." });
     }
 
-    if (req.user.role === "resident" && !["Pending", "Rejected"].includes(report.status)) {
-      return res.status(403).json({ message: "This report cannot be deleted." });
+    if (
+      req.user.role === "resident" &&
+      !["Pending", "Rejected"].includes(report.status)
+    ) {
+      return res
+        .status(403)
+        .json({ message: "This report cannot be deleted." });
     }
 
     await Collection.deleteMany({ report: report._id });
     await report.deleteOne();
 
-    await logAudit("waste_report_deleted", req.user._id, { reportId: report._id.toString() }, "WasteReport", report._id.toString());
+    await logAudit(
+      "waste_report_deleted",
+      req.user._id,
+      { reportId: report._id.toString() },
+      "WasteReport",
+      report._id.toString(),
+    );
 
     res.status(200).json({ message: "Waste report deleted successfully." });
   } catch (error) {
@@ -180,4 +243,10 @@ const deleteReport = async (req, res, next) => {
   }
 };
 
-module.exports = { getReports, createReport, getReportImage, updateReport, deleteReport };
+module.exports = {
+  getReports,
+  createReport,
+  getReportImage,
+  updateReport,
+  deleteReport,
+};

@@ -14,7 +14,9 @@ const requireAuth = async (req, res, next) => {
     }
 
     if (!process.env.JWT_SECRET) {
-      return res.status(503).json({ message: "Authentication is not configured." });
+      return res
+        .status(503)
+        .json({ message: "Authentication is not configured." });
     }
 
     payload = jwt.verify(token, process.env.JWT_SECRET);
@@ -30,7 +32,9 @@ const requireAuth = async (req, res, next) => {
     }
 
     if (user.status !== "active") {
-      return res.status(403).json({ message: "Account is inactive. Contact an administrator." });
+      return res
+        .status(403)
+        .json({ message: "Account is inactive. Contact an administrator." });
     }
 
     req.user = user;
@@ -40,12 +44,16 @@ const requireAuth = async (req, res, next) => {
   }
 };
 
-const requireRole = (...roles) => (req, res, next) => {
-  if (!req.user || !roles.includes(req.user.role)) {
-    return res.status(403).json({ message: "You are not authorized to access this resource." });
-  }
+const requireRole =
+  (...roles) =>
+  (req, res, next) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return res
+        .status(403)
+        .json({ message: "You are not authorized to access this resource." });
+    }
 
-  next();
-};
+    next();
+  };
 
 module.exports = { requireAuth, requireRole };

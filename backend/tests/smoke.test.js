@@ -10,9 +10,12 @@ const { detectImageType } = require("../middleware/reportImageUpload");
 // unavailable, those checks report failures while the DB-independent checks still pass.
 test.before(async function connectTestDatabase() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/ecotrack", {
-      serverSelectionTimeoutMS: 5000,
-    });
+    await mongoose.connect(
+      process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/ecotrack",
+      {
+        serverSelectionTimeoutMS: 5000,
+      },
+    );
   } catch {
     // Ignore: database-optional smoke checks will surface any failure.
   }
@@ -28,10 +31,15 @@ test("package metadata exists", () => {
 });
 
 test("report image upload accepts supported image signatures and rejects SVG", () => {
-  assert.equal(detectImageType(Buffer.from([0xff, 0xd8, 0xff, 0x00])), "image/jpeg");
   assert.equal(
-    detectImageType(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
-    "image/png"
+    detectImageType(Buffer.from([0xff, 0xd8, 0xff, 0x00])),
+    "image/jpeg",
+  );
+  assert.equal(
+    detectImageType(
+      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    ),
+    "image/png",
   );
   assert.equal(detectImageType(Buffer.from("RIFF0000WEBP")), "image/webp");
   assert.equal(detectImageType(Buffer.from("<svg></svg>")), null);
@@ -62,7 +70,12 @@ test("homepage includes required sections and local report action", async () => 
     const html = await response.text();
 
     assert.equal(response.status, 200);
-    for (const section of ['id="services"', 'id="how-it-works"', 'id="contact"', 'id="reportWasteLink"']) {
+    for (const section of [
+      'id="services"',
+      'id="how-it-works"',
+      'id="contact"',
+      'id="reportWasteLink"',
+    ]) {
       assert.ok(html.includes(section), `homepage should include ${section}`);
     }
     assert.ok(html.includes('src="js/home.js"'));
@@ -78,8 +91,14 @@ test("protected dashboard pages redirect to login without a valid session", asyn
 
   try {
     for (const path of ["/resident.html", "/admin.html", "/collector.html"]) {
-      const response = await fetch(`http://127.0.0.1:${port}${path}`, { redirect: "manual" });
-      assert.equal(response.status, 302, `${path} should redirect to login without a session`);
+      const response = await fetch(`http://127.0.0.1:${port}${path}`, {
+        redirect: "manual",
+      });
+      assert.equal(
+        response.status,
+        302,
+        `${path} should redirect to login without a session`,
+      );
       assert.equal(response.headers.get("location"), "/login.html");
     }
   } finally {
@@ -95,18 +114,21 @@ test("login creates a valid session for authenticated requests", async () => {
   const password = "StrongPass123";
 
   try {
-    const registerResponse = await fetch(`http://127.0.0.1:${port}/api/auth/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: "Session User",
-        email,
-        phone: "256700000123",
-        location: "Kampala",
-        password,
-        confirmPassword: password,
-      }),
-    });
+    const registerResponse = await fetch(
+      `http://127.0.0.1:${port}/api/auth/register`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Session User",
+          email,
+          phone: "256700000123",
+          location: "Kampala",
+          password,
+          confirmPassword: password,
+        }),
+      },
+    );
 
     assert.equal(registerResponse.status, 201, "registration should succeed");
     const cookie = registerResponse.headers.get("set-cookie")?.split(";")[0];

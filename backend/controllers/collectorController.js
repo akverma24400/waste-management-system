@@ -6,7 +6,9 @@ const { logAudit } = require("../services/auditService");
 const getAssignedTasks = async (req, res, next) => {
   try {
     if (mongoose.connection.readyState !== 1) {
-      return res.status(503).json({ message: "Database is unavailable. Please try again later." });
+      return res
+        .status(503)
+        .json({ message: "Database is unavailable. Please try again later." });
     }
 
     const tasks = await Collection.find({ collector: req.user._id })
@@ -27,10 +29,15 @@ const getAssignedTasks = async (req, res, next) => {
 const updateTaskStatus = async (req, res, next) => {
   try {
     if (mongoose.connection.readyState !== 1) {
-      return res.status(503).json({ message: "Database is unavailable. Please try again later." });
+      return res
+        .status(503)
+        .json({ message: "Database is unavailable. Please try again later." });
     }
 
-    const task = await Collection.findOne({ _id: req.params.id, collector: req.user._id });
+    const task = await Collection.findOne({
+      _id: req.params.id,
+      collector: req.user._id,
+    });
 
     if (!task) {
       return res.status(404).json({ message: "Task not found." });
@@ -49,11 +56,17 @@ const updateTaskStatus = async (req, res, next) => {
       completed: [],
     };
     if (!allowedTransitions[task.status].includes(newStatus)) {
-      return res.status(409).json({ message: `Task cannot move from ${task.status} to ${newStatus}.` });
+      return res
+        .status(409)
+        .json({
+          message: `Task cannot move from ${task.status} to ${newStatus}.`,
+        });
     }
 
     if (newStatus === "blocked" && !String(req.body.notes || "").trim()) {
-      return res.status(400).json({ message: "A reason is required when a task is blocked." });
+      return res
+        .status(400)
+        .json({ message: "A reason is required when a task is blocked." });
     }
 
     task.status = newStatus;
@@ -63,7 +76,9 @@ const updateTaskStatus = async (req, res, next) => {
       task.completionDate = new Date();
       await WasteReport.findByIdAndUpdate(task.report, { status: "Completed" });
     } else if (newStatus === "in_progress") {
-      await WasteReport.findByIdAndUpdate(task.report, { status: "In Progress" });
+      await WasteReport.findByIdAndUpdate(task.report, {
+        status: "In Progress",
+      });
     } else if (newStatus === "assigned") {
       await WasteReport.findByIdAndUpdate(task.report, { status: "Assigned" });
     } else if (newStatus === "blocked") {
@@ -71,9 +86,17 @@ const updateTaskStatus = async (req, res, next) => {
     }
 
     await task.save();
-    await logAudit("task_status_updated", req.user._id, { taskId: task._id.toString(), status: newStatus }, "Collection", task._id.toString());
+    await logAudit(
+      "task_status_updated",
+      req.user._id,
+      { taskId: task._id.toString(), status: newStatus },
+      "Collection",
+      task._id.toString(),
+    );
 
-    res.status(200).json({ message: "Task status updated successfully.", task });
+    res
+      .status(200)
+      .json({ message: "Task status updated successfully.", task });
   } catch (error) {
     next(error);
   }

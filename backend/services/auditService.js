@@ -1,6 +1,12 @@
 const AuditLog = require("../models/AuditLog");
 
-async function logAudit(action, performedBy, details = {}, targetType = "", targetId = "") {
+async function logAudit(
+  action,
+  performedBy,
+  details = {},
+  targetType = "",
+  targetId = "",
+) {
   if (!performedBy) {
     return null;
   }

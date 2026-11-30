@@ -19,7 +19,7 @@ jobs:
         run: npm ci
 
       - name: Run ESlint
-        run: npm run lint 
+        run: npm run lint
 
       - name: Check Prettier formatting
         run: npm run format:check

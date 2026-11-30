@@ -11,7 +11,9 @@ async function connectDB() {
     console.log("MongoDB connected successfully.");
     return true;
   } catch (error) {
-    console.warn("MongoDB unavailable. The app will continue in degraded mode.");
+    console.warn(
+      "MongoDB unavailable. The app will continue in degraded mode.",
+    );
     console.warn(error.message);
     return false;
   }

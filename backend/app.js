@@ -20,9 +20,11 @@ const app = express();
 
 app.set("trust proxy", 1);
 
-app.use(helmet({
-  crossOriginResourcePolicy: false,
-}));
+app.use(
+  helmet({
+    crossOriginResourcePolicy: false,
+  }),
+);
 
 const allowedOrigins = [
   process.env.FRONTEND_URL,
@@ -56,7 +58,7 @@ app.use(
       return callback(null, false);
     },
     credentials: true,
-  })
+  }),
 );
 
 app.use(express.json({ limit: "2mb" }));
