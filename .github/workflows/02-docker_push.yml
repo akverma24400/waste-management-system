@@ -16,7 +16,6 @@ permissions:
   contents: read
 
 jobs:
-  # JOB 2: BUILD AND PUSH DOCKER IMAGE
   build-and-push:
     name: Build and Push Docker Image
     runs-on: ubuntu-latest
