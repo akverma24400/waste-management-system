@@ -23,7 +23,7 @@ jobs:
   # build
   build-and-push:
     #secrets: inherit
-    needs: code-lint
+    needs: sast
     uses: ./.github/workflows/02-docker_push.yml
     secrets:
       username: ${{ secrets.DOCKERHUB_USERNAME }}
