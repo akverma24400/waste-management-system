@@ -14,6 +14,12 @@ jobs:
     needs: secret-scan
     uses: ./.github/workflows/01-lint.yml
 
+  #SAST
+  sast:
+    needs: code-lint
+    uses: ./github/workflows/sonar_scan.yml
+    secrets: inherit
+
   # build
   build-and-push:
     #secrets: inherit

@@ -1,0 +1,16 @@
+name: Static Application Security Testing #SAST
+on:
+  workflow_call:
+
+jobs:
+  sast-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: code Checkout
+        uses: actions/checkout@v7
+
+      - name: SonarQube Server Scan
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST: ${{ secrets.SONAR_HOST }} #sonarcloud.io
