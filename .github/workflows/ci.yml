@@ -3,13 +3,21 @@ on:
   push:
 
 jobs:
+  #code
+
   code-lint:
-    uses: ./.github/workflows/lint.yml
+    uses: ./.github/workflows/01-lint.yml
+  # build
 
   build-and-push:
     #secrets: inherit
     needs: code-lint
-    uses: ./.github/workflows/cd.yml
+    uses: ./.github/workflows/02-docker_push.yml
     secrets:
       username: ${{ secrets.DOCKERHUB_USERNAME }}
       password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  # Test
+  test-locally:
+    needs: build-and-push
+    uses: ./.github/workflows/03-test.yml
