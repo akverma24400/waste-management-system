@@ -1,21 +1,19 @@
 name: DevsecOps-pipeline
 
-on: 
+on:
   push:
 
 jobs:
-
   # secret scanning
   secret-scan:
     uses: ./.github/workflows/secret_scan.yml
-
+    secrets: inherit
 
   #code
   code-lint:
     needs: secret-scan
     uses: ./.github/workflows/01-lint.yml
 
-    
   # build
   build-and-push:
     #secrets: inherit
