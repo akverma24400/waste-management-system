@@ -1,0 +1,31 @@
+name: DevsecOps-pipeline
+
+on: 
+  push:
+
+jobs:
+
+  # secret scanning
+  secret-scan:
+    uses: ./.github/workflows/secret_scan.yml
+
+
+  #code
+  code-lint:
+    needs: secret-scan
+    uses: ./.github/workflows/01-lint.yml
+
+    
+  # build
+  build-and-push:
+    #secrets: inherit
+    needs: code-lint
+    uses: ./.github/workflows/02-docker_push.yml
+    secrets:
+      username: ${{ secrets.DOCKERHUB_USERNAME }}
+      password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  # Test
+  test-locally:
+    needs: build-and-push
+    uses: ./.github/workflows/03-test.yml
