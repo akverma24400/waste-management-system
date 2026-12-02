@@ -1,7 +1,13 @@
 # It will Scan the Dynamic Running Application
-name: DAST
+name: DAST  # Dynamic Application Security Testing
 on:
   workflow_call:
+
+permissions:
+  contents: read
+  issues: write
+
+  
 jobs:
   dast:
     runs-on: ubuntu-latest
