@@ -1,7 +1,6 @@
 name: DevsecOps-pipeline
 
-on:
-  push:
+on: workflow_dispatch
 
 jobs:
   # secret scanning
@@ -21,15 +20,15 @@ jobs:
     secrets: inherit
 
   # Dependency Scan
-  # dependency-scan:
-  #   needs: sast
-  #   uses: ./.github/workflows/dependency_scan.yml
-  #   secrets: inherit
+  dependency-scan:
+    needs: sast
+    uses: ./.github/workflows/dependency_scan.yml
+    secrets: inherit
 
   # build
   build-and-push:
     #secrets: inherit
-    needs: sast
+    needs: dependency-scan
     uses: ./.github/workflows/02-docker_push.yml
     secrets:
       username: ${{ secrets.DOCKERHUB_USERNAME }}
