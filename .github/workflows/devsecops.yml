@@ -59,3 +59,8 @@ jobs:
       EC2_USERNAME: ${{ secrets.EC2_USERNAME }}
       EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+
+  dast:
+    secrets: inherit
+    needs: deploy
+    uses: ./.github/workflows/dast.yml
