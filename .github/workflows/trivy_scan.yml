@@ -38,7 +38,7 @@ jobs:
       - name: Run trivy-scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: ${{ secrets.username }}/ecotrack:${{ github.sha }}
+          image-ref: ${{ secrets.username }}/ecotrack:latest
           format: "table"
           output: "trivy-results.table"
           severity: "CRITICAL,HIGH"
