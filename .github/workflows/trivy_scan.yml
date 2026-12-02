@@ -28,9 +28,8 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          push: false
+          load: true
           tags: |
-            ${{ secrets.username }}/ecotrack:latest
             ${{ secrets.username }}/ecotrack:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
@@ -38,10 +37,18 @@ jobs:
       - name: Run trivy-scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: ${{ secrets.username }}/ecotrack:latest
-          format: "table"
-          output: "trivy-results.table"
-          skip-version-check: true
-          severity: "CRITICAL,HIGH"
+          image-ref: ${{ secrets.username }}/ecotrack:${{ github.sha }}
+          format: table
+          output: trivy-results.table
+          severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
+
+      - name: Display Trivy report
+        if: always()
+        run: |
+          if [ -f trivy-results.table ]; then
+            cat trivy-results.table
+          else
+            echo "Trivy report was not generated."
+          fi
