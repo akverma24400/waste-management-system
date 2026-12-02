@@ -1,0 +1,14 @@
+# this file is only for production purpose (tp Deploying and Application on EC2 instance for CI/CD)
+
+services:
+  app:
+    image: ${DOCKERHUB_USERNAME}/ecotrack:${IMAGE_TAG}
+    container_name: ecotrack-app
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    restart: unless-stopped

@@ -39,3 +39,14 @@ jobs:
   test-locally:
     needs: build-and-push
     uses: ./.github/workflows/03-test.yml
+
+  # Stage 4: Deploy to AWS EC2
+
+  deploy:
+    needs: build-and-push
+    uses: ./.github/workflows/04-deploy.yml
+    secrets:
+      EC2_HOST: ${{ secrets.EC2_HOST }}
+      EC2_USERNAME: ${{ secrets.EC2_USERNAME }}
+      EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}

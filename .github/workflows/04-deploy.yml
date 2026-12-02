@@ -1,0 +1,85 @@
+name: Deploy EcoTrack to AWS EC2
+
+on:
+  workflow_call:
+    secrets:
+      EC2_HOST:
+        required: true
+      EC2_USERNAME:
+        required: true
+      EC2_SSH_KEY:
+        required: true
+      DOCKERHUB_USERNAME:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to EC2
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare deployment directory
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            mkdir -p /home/ubuntu/ecotrack
+
+      - name: Copy production Compose file to EC2
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "docker-compose.prod.yml"
+          target: "/home/ubuntu/ecotrack"
+
+      - name: Pull and deploy EcoTrack
+        uses: appleboy/ssh-action@v1.2.2
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          envs: IMAGE_TAG,DOCKERHUB_USERNAME
+          script: |
+            set -eu
+
+            cd /home/ubuntu/ecotrack
+
+            export IMAGE_TAG="$IMAGE_TAG"
+            export DOCKERHUB_USERNAME="$DOCKERHUB_USERNAME"
+
+            echo "Pulling EcoTrack image: $IMAGE_TAG"
+
+            docker compose -f docker-compose.prod.yml pull
+
+            docker compose -f docker-compose.prod.yml up -d --remove-orphans
+
+            echo "Waiting for EcoTrack health check..."
+
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:3000/api/health; then
+                echo "EcoTrack deployment successful!"
+                exit 0
+              fi
+
+              sleep 2
+            done
+
+            echo "Deployment health check failed!"
+
+            docker compose -f docker-compose.prod.yml logs --tail=100 app
+
+            exit 1
