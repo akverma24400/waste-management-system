@@ -26,7 +26,16 @@ jobs:
     uses: ./.github/workflows/dependency_scan.yml
     secrets: inherit
 
-  # build
+  # build and Do Trivy Scan
+  build-and-scan:
+    #secrets: inherit
+    needs: dependency-scan
+    uses: ./.github/workflows/trivy_scan.yml
+    secrets:
+      username: ${{ secrets.DOCKERHUB_USERNAME }}
+      password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  # Push Latest Image to DockerHub
   build-and-push:
     #secrets: inherit
     needs: dependency-scan
