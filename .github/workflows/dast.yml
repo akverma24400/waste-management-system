@@ -30,3 +30,4 @@ jobs:
         with:
           target: "http://${{ secrets.EC2_HOST }}:3000"
           fail_action: false
+          artifact_name: "zap-baseline-report"
