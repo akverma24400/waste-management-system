@@ -40,7 +40,7 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
-          source: "docker-compose.prod.yml"
+          source: "docker-compose-prod.yml"
           target: "/home/ubuntu/ecotrack"
 
       - name: Pull and deploy EcoTrack
@@ -80,6 +80,6 @@ jobs:
 
             echo "Deployment health check failed!"
 
-            docker compose -f docker-compose.prod.yml logs --tail=100 app
+            docker compose -f docker-compose-prod.yml logs --tail=100 app
 
             exit 1
