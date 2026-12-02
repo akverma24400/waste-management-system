@@ -41,6 +41,7 @@ jobs:
           image-ref: ${{ secrets.username }}/ecotrack:latest
           format: "table"
           output: "trivy-results.table"
+          skip-version-check: true
           severity: "CRITICAL,HIGH"
           ignore-unfixed: true
           exit-code: "1"
