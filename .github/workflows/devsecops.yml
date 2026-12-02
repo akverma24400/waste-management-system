@@ -21,21 +21,21 @@ jobs:
     secrets: inherit
 
   # Dependency Scan
-  # dependency-scan:
-  #   needs: sast
-  #   uses: ./.github/workflows/dependency_scan.yml
-  #   secrets: inherit
+  dependency-scan:
+    needs: sast
+    uses: ./.github/workflows/dependency_scan.yml
+    secrets: inherit
 
   # build and Do Trivy Scan
   build-and-scan:
     #secrets: inherit
-    needs: sast
+    needs: dependency-scan
     uses: ./.github/workflows/trivy_scan.yml
     secrets:
       username: ${{ secrets.DOCKERHUB_USERNAME }}
       password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-  # Push Image Image to DockerHub
+  # Push Scaned Image to DockerHub
   push-to-docker:
     #secrets: inherit
     needs: build-and-scan

@@ -33,7 +33,7 @@ jobs:
           username: ${{ secrets.username }}
           password: ${{ secrets.password }}
 
-      - name: Build and Push Image
+      - name: Docker push
         uses: docker/build-push-action@v7
         with:
           context: .
