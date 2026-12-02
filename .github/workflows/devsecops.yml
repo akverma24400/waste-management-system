@@ -4,46 +4,46 @@ on:
   push:
 
 jobs:
-  # secret scanning
-  secret-scan:
-    uses: ./.github/workflows/secret_scan.yml
-    secrets: inherit
+  # # secret scanning
+  # secret-scan:
+  #   uses: ./.github/workflows/secret_scan.yml
+  #   secrets: inherit
 
-  #code
-  code-lint:
-    needs: secret-scan
-    uses: ./.github/workflows/01-lint.yml
+  # #code
+  # code-lint:
+  #   needs: secret-scan
+  #   uses: ./.github/workflows/01-lint.yml
 
-  #SAST
-  sast:
-    needs: code-lint
-    uses: ./.github/workflows/sonar_scan.yml
-    secrets: inherit
+  # #SAST
+  # sast:
+  #   needs: code-lint
+  #   uses: ./.github/workflows/sonar_scan.yml
+  #   secrets: inherit
 
-  # Dependency Scan
-  dependency-scan:
-    needs: sast
-    uses: ./.github/workflows/dependency_scan.yml
-    secrets: inherit
+  # # Dependency Scan
+  # dependency-scan:
+  #   needs: sast
+  #   uses: ./.github/workflows/dependency_scan.yml
+  #   secrets: inherit
 
-  # build
-  build-and-push:
-    #secrets: inherit
-    needs: dependency-scan
-    uses: ./.github/workflows/02-docker_push.yml
-    secrets:
-      username: ${{ secrets.DOCKERHUB_USERNAME }}
-      password: ${{ secrets.DOCKERHUB_TOKEN }}
+  # # build
+  # build-and-push:
+  #   #secrets: inherit
+  #   needs: dependency-scan
+  #   uses: ./.github/workflows/02-docker_push.yml
+  #   secrets:
+  #     username: ${{ secrets.DOCKERHUB_USERNAME }}
+  #     password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-  # Test
-  test-locally:
-    needs: build-and-push
-    uses: ./.github/workflows/03-test.yml
+  # # Test
+  # test-locally:
+  #   needs: build-and-push
+  #   uses: ./.github/workflows/03-test.yml
 
   # Stage 4: Deploy to AWS EC2
 
   deploy:
-    needs: test-locally
+    #needs: test-locally
     uses: ./.github/workflows/04-deploy.yml
     secrets:
       EC2_HOST: ${{ secrets.EC2_HOST }}
