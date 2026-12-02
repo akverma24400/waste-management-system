@@ -1,8 +1,7 @@
-# this file is only for production purpose (tp Deploying and Application on EC2 instance for CI/CD)
 
 services:
   app:
-    image: ${DOCKERHUB_USERNAME}/ecotrack:${IMAGE_TAG}
+    image: ${DOCKERHUB_USERNAME}/ecotrack:${IMAGE_TAG:-latest}
     container_name: ecotrack-app
     ports:
       - "3000:3000"
@@ -10,11 +9,11 @@ services:
       - .env
     environment:
       NODE_ENV: production
+      PORT: 3000
       MONGODB_URI: mongodb://mongo:27017/ecotrack
     depends_on:
       mongo:
         condition: service_healthy
-      PORT: 3000
     restart: unless-stopped
 
   mongo:
@@ -23,12 +22,7 @@ services:
     volumes:
       - mongo_data:/data/db
     healthcheck:
-      test:
-        - CMD
-        - mongosh
-        - --quiet
-        - --eval
-        - db.adminCommand('ping')
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
       interval: 10s
       timeout: 5s
       retries: 5
