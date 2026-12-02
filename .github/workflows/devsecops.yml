@@ -62,5 +62,8 @@ jobs:
 
   dast:
     secrets: inherit
+    permissions:
+      contents: read
+      issues: write
     needs: deploy
     uses: ./.github/workflows/dast.yml
