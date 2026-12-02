@@ -20,10 +20,16 @@ jobs:
     uses: ./.github/workflows/sonar_scan.yml
     secrets: inherit
 
+  # Dependency Scan
+  dependency-scan:
+    needs: sast
+    uses: ./.github/workflows/dependency_scan.yml
+    secrets: inherit
+
   # build
   build-and-push:
     #secrets: inherit
-    needs: sast
+    needs: dependency-scan
     uses: ./.github/workflows/02-docker_push.yml
     secrets:
       username: ${{ secrets.DOCKERHUB_USERNAME }}
