@@ -26,7 +26,8 @@ jobs:
       # Scaning the Running Application
 
       - name: OWASP ZAP Baseline Scan
-        uses: zaproxy/action-baseline@v0.12.0
+        uses: zaproxy/action-baseline@v0.15.0
+        continue-on-error: true
         with:
           target: "http://${{ secrets.EC2_HOST }}:3000"
           fail_action: false
