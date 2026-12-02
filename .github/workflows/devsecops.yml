@@ -35,10 +35,10 @@ jobs:
       username: ${{ secrets.DOCKERHUB_USERNAME }}
       password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-  # Push Latest Image to DockerHub
-  build-and-push:
+  # Push Image Image to DockerHub
+  push-to-docker:
     #secrets: inherit
-    needs: dependency-scan
+    needs: build-and-scan
     uses: ./.github/workflows/02-docker_push.yml
     secrets:
       username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -46,7 +46,7 @@ jobs:
 
   # Test
   test-locally:
-    needs: build-and-push
+    needs: push-to-docker
     uses: ./.github/workflows/03-test.yml
 
   # Stage 4: Deploy to AWS EC2
