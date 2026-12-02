@@ -161,3 +161,36 @@ function setupLogoutButtons() {
 }
 
 document.addEventListener("DOMContentLoaded", setupLogoutButtons);
+
+document.addEventListener("DOMContentLoaded", () => {
+  const toggle = document.getElementById("mobileMenuToggle");
+  const nav = document.getElementById("mainNav");
+
+  if (!toggle || !nav) return;
+
+  toggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+
+    toggle.setAttribute("aria-expanded", String(isOpen));
+
+    const mobileLogin = nav.querySelector('[aria-hidden="true"]');
+
+    if (mobileLogin) {
+      mobileLogin.style.display = isOpen ? "block" : "none";
+    }
+  });
+});
+
+const founderPhoto = document.getElementById("founderPhoto");
+
+if (founderPhoto) {
+  founderPhoto.addEventListener("error", () => {
+    founderPhoto.style.display = "none";
+
+    const placeholder = founderPhoto.nextElementSibling;
+
+    if (placeholder) {
+      placeholder.style.display = "flex";
+    }
+  });
+}
