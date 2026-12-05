@@ -1,7 +1,8 @@
 name: DevsecOps-pipeline
 
 on:
-  push:
+  #push:
+  workflow_dispatch:
 
 jobs:
   # secret scanning
