@@ -17,3 +17,4 @@ backup
 
 Dockerfile
 .dockerignore
+k8s/03-ecotrack-secrets.yml
