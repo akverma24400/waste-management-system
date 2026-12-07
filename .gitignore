@@ -7,3 +7,4 @@ npm-debug.log*
 coverage/
 .vscode/
 backup/
+k8s/03-ecotrack-secrets.yml
