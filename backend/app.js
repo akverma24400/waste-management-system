@@ -18,6 +18,33 @@ const User = require("./models/User");
 
 const app = express();
 
+const client = require("prom-client");
+
+const apiRequests = new client.Counter({
+  name: "ecotrack_api_requests_total",
+  help: "Total completed EcoTrack API requests",
+  labelNames: ["method", "status_code"],
+});
+
+app.use("/api", (req, res, next) => {
+  res.once("finish", () => {
+    apiRequests.inc({
+      method: req.method,
+      status_code: String(res.statusCode),
+    });
+  });
+  next();
+});
+
+app.get("/metrics", async (req, res, next) => {
+  try {
+    res.set("Content-Type", client.register.contentType);
+    res.end(await client.register.metrics());
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.set("trust proxy", 1);
 
 app.use(
