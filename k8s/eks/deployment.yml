@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
         - name: ecotrack-frontend
-          image: akash24400/ecotrack:2b90ad7b23b66f5346608e354ce4e6ff7f890dfb
+          image: akash24400/ecotrack:34f4faf31acb521b41daa57f95976e401378c0f1
           imagePullPolicy: Always
           ports:
             - name: http
