@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ecotrack
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/akverma24400/waste-management-system.git
+    targetRevision: main
+    path: k8s/eks
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ecotrack
+  syncPolicy:
+    automated:
+      selfHeal: true
