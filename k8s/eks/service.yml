@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: ecotrack-service
   namespace: ecotrack
+  labels:
+    app: ecotrack
 spec:
   selector:
     app: ecotrack-frontend

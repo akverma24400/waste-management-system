@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ecotrack
+  namespace: ecotrack
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: ecotrack
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
