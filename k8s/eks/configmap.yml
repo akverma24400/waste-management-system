@@ -8,4 +8,3 @@ data:
   NODE_ENV: "production"
   FRONTEND_URL: "http://localhost:3000"
   SESSION_NAME: "ecotrack_token"
-

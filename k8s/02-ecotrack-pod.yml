@@ -4,7 +4,7 @@ metadata:
   name: ecotrack-pod
   namespace: ecotrack
 
-spec: 
+spec:
   containers:
     - name: ecotrack-frontend
       image: akash24400/ecotrack:latest
